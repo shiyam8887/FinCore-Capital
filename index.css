@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 142 76% 95%;
+    --secondary-foreground: 142 76% 36%;
+    --muted: 142 20% 96%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 142 76% 92%;
+    --accent-foreground: 142 76% 36%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 142 20% 90%;
+    --input: 142 20% 90%;
+    --ring: 142 76% 36%;
+    --radius: 0.75rem;
+    --chart-1: 142 76% 36%;
+    --chart-2: 142 60% 45%;
+    --chart-3: 142 40% 55%;
+    --chart-4: 142 50% 65%;
+    --chart-5: 142 70% 75%;
+    --font-inter: 'Montserrat', sans-serif;
+    --gold-start: 142 76% 36%;
+    --gold-end: 142 60% 45%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 142 76% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 142 30% 20%;
+    --secondary-foreground: 142 76% 70%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 142 30% 20%;
+    --accent-foreground: 142 76% 70%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 142 76% 45%;
+    --gold-start: 142 76% 45%;
+    --gold-end: 142 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    overscroll-behavior-y: none;
+    /* safe area padding for notched devices */
+    padding-top: env(safe-area-inset-top);
+  }
+
+  /* Disable text selection on interactive UI elements only */
+  button,
+  a,
+  nav,
+  [role="button"],
+  label,
+  input,
+  select,
+  textarea {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Re-enable selection for content elements */
+  p, span, h1, h2, h3, h4, h5, h6, li, td, th, blockquote, pre, code {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}
+
+/* Safe-area utility */
+.pb-safe {
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+/* Gold gradient utilities */
+.gold-gradient {
+  background: linear-gradient(135deg, hsl(var(--gold-start)), hsl(var(--gold-end)));
+}
+
+.gold-text {
+  background: linear-gradient(135deg, hsl(var(--gold-start)), hsl(var(--gold-end)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
